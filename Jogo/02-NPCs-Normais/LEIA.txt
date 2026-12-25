@@ -1,0 +1,36 @@
+SISTEMA DE NPCs (responsável: MARVYRK)
+
+ARQUIVOS (carregados nesta ordem, no fim do index.html)
+  npc-dados.js     os 14 moradores: nome, categoria, personalidade, visual, rotina, história e falas
+  npc-mundo.js     salvamento, relógio do mundo, eventos, rotinas, caminhos e comportamento
+  npc-dialogos.js  conversas, reputação e serviços
+  npc-ui.js        desenho no mapa, caixa de diálogo, lista de moradores e integração
+
+COMO FUNCIONA
+  Relógio: 1 minuto do jogo = 1 segundo real. Manhã 6h, tarde 12h, noite 18h, madrugada 0h.
+  Eventos (um por dia do jogo): dia tranquilo, feira, chuva, festival, alerta de monstros.
+  Rotina: cada morador tem um lugar e uma atividade por período. Chuva, alerta e festival mudam a rotina.
+  Movimento: desvia de casas e cercas (A* numa grade), faz ronda, visita vizinhos, conversa e se destrava.
+  Relação: de -100 a 100. Conversar, ouvir a história e responder muda o valor (uma vez por dia cada).
+    A partir de 20 libera a conversa especial; altera preços de poção e cura.
+  Salvamento: campo "npcs" dentro do save do jogo, então entra no backup, na importação e na nuvem.
+  Vesper: aparece à noite e de madrugada, a partir do nível 5 (de madrugada também antes).
+
+CRIAR UM NPC
+  Copie um bloco npcNovo(...) em npc-dados.js. Coordenadas da vila: largura 448, chão entre y 116 e 242.
+  Paredes dos cenários: NPC_PAREDES em npc-mundo.js.
+
+INTEGRAÇÃO (para os outros responsáveis)
+  TigerNPC.registrar(definicao)                        novo NPC
+  TigerNPC.registrarServico('chave',{categoria ou npc, rotulo, acao})   novo botão na conversa
+      ex.: TigerNPC.registrarServico('casa',{categoria:'aldeao',rotulo:'Ver casas',acao:()=>{...;return 'Fala'}})
+  TigerNPC.emitirEvento('alerta'|'festival'|'feira'|'chuva'|'normal', segundos)
+  TigerNPC.relacao(id) / TigerNPC.mudarRelacao(id, valor) / TigerNPC.listar()
+
+NÃO ALTERADO
+  Combate, forja, guilda, profissões, party e os NPCs que já existiam (guia, rei, capitã, guardião, mestres).
+
+LIMITES ATUAIS
+  - Moradores são locais de cada jogador; no multiplayer não são sincronizados.
+  - Preços e recompensas são provisórios: conferir com quem cuida da economia.
+  - O index.html precisa ser publicado junto com a pasta Jogo/.
